@@ -28,7 +28,7 @@ const ulkeler = (W[kat] && Array.isArray(W[kat].data) ? W[kat].data : [])
   .filter((u) => u.ad)
   .filter((u) => !gizli.length || !gizli.includes(u.path));
 const cikis = String(des.cikisKod || "TR").replace(/[^A-Z]/g, "").slice(0, 3);
-const etiket = pick(des.hizmetEtiketi).trim();
+const etiket = pick(des.hizmetEtiket).trim() || pick(des.hizmetEtiketi).trim();
 const incele = pick(des.incele).trim();
 const no = (i) => String(i + 1).padStart(2, "0");
 const ornekler = ornek ? ulkeler.filter((u) => u.path === ornek) : [];
@@ -47,7 +47,7 @@ const bas = B.ust || B.baslik || B.metin
   : "";
 let govde = "";
 if (ornekler.length) {
-  govde = `<div class="modulex-knl-yay"><div class="modulex-knl-ornek">${kart(ornekler[0], 0, true)}</div><ol class="modulex-knl-liste modulex-knl-liste--diger">${digerler.map((u, i) => kart(u, ornekler.length + i, false)).join("")}</ol></div>`;
+  govde = `<ol class="modulex-knl-liste modulex-knl-liste--featured">${[...ornekler, ...digerler].map((u, i) => kart(u, i, i === 0)).join("")}</ol>`;
 } else {
   govde = `<ol class="modulex-knl-liste">${ulkeler.map((u, i) => kart(u, i, false)).join("")}</ol>`;
 }
