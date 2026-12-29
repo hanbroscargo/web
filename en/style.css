@@ -240,7 +240,7 @@
   .b0001-knl-bilet:hover .b0001-knl-git .material-symbols-outlined { transform: translateX(4px); }
 
   
-  .b0001-knl-liste--featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .b0001-knl-liste--featured { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .b0001-knl-ornek-o { grid-column: 1 / -1; }
   .b0001-knl-bilet--ornek { min-height: 150px; height: 150px; }
   .b0001-knl-bilet--ornek .b0001-knl-kocan { padding: 18px 16px; }
@@ -254,7 +254,9 @@
   @media (max-width: 768px) {
     .b0001-knl-ic { padding-inline: 14px; }
     .b0001-knl-liste, .b0001-knl-liste--featured { grid-template-columns: 1fr; gap: 14px; }
+    
     .b0001-knl-ornek-o { grid-column: auto; }
+    .b0001-knl-ornek-o .b0001-knl-bilet--ornek { min-height: calc(2 * 174px + 14px); height: auto; }
   }
   @media (max-width: 480px) {
     .b0001-knl-bilet { grid-template-columns: 92px 1fr; }
