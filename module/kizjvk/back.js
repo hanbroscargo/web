@@ -17,7 +17,7 @@ const ofisler = (kaynak ? kaynak.data : []).map((o) => {
   const map = String(o && o.map || "");
   return {
     ad: pick(yer.name).trim(),
-    adres: String(yer.text || "").trim(),
+    adres: pick(yer.text).trim(),
     map: /^https:\/\/www\.google\.com\/maps\/embed\?/.test(map) ? map : "",
   };
 }).filter((o) => o.ad);

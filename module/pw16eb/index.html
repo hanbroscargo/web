@@ -57,13 +57,11 @@
 <script>
 var items = [];
 var itemCounter = 0;
-
 setTimeout(function() {
     initializeCalculator();
 }, 100);
 
 function initializeCalculator() {
-
     for (var i = 1; i <= 3; i++) {
         addItem();
     }
@@ -120,7 +118,6 @@ function addItem() {
     '</div>';
     
     container.insertAdjacentHTML('beforeend', itemHtml);
-
     items.push({
         id: itemId,
         quantity: 1,
@@ -137,11 +134,9 @@ function removeItem(itemId) {
     if (itemElement) {
         itemElement.remove();
     }
-
     items = items.filter(function(item) {
         return item.id !== itemId;
     });
-
     renumberItems();
     
     updateTotals();
@@ -150,27 +145,21 @@ function removeItem(itemId) {
 function renumberItems() {
     var container = document.getElementById('esya-listesi');
     var allItems = container.querySelectorAll('.metrekup-item-card');
-
     for (var i = 0; i < allItems.length; i++) {
         var itemElement = allItems[i];
         var newNumber = i + 1;
         var oldId = itemElement.id.replace('item-', '');
         var newId = newNumber;
-
         if (parseInt(oldId) !== newId) {
-
             itemElement.id = 'item-' + newId;
-
             var numberElement = itemElement.querySelector('.metrekup-item-number');
             if (numberElement) {
                 numberElement.textContent = newId;
             }
-
             var titleElement = itemElement.querySelector('.metrekup-item-title');
             if (titleElement) {
                 titleElement.textContent = '{{itemTitle}} ' + newId;
             }
-
             var lengthInput = itemElement.querySelector('#length-' + oldId);
             if (lengthInput) {
                 lengthInput.id = 'length-' + newId;
@@ -200,17 +189,14 @@ function renumberItems() {
                 weightInput.id = 'weight-' + newId;
                 weightInput.setAttribute('oninput', 'calculateItem(' + newId + ')');
             }
-
             var volumeElement = itemElement.querySelector('#item-volume-' + oldId);
             if (volumeElement) {
                 volumeElement.id = 'item-volume-' + newId;
             }
-
             var removeButton = itemElement.querySelector('.metrekup-btn-remove');
             if (removeButton) {
                 removeButton.setAttribute('onclick', 'removeItem(' + newId + ')');
             } else if (newId > 3) {
-
                 var headerElement = itemElement.querySelector('.metrekup-item-header');
                 if (headerElement) {
                     var newRemoveButton = '<button onclick="removeItem(' + newId + ')" class="metrekup-btn-remove">×</button>';
@@ -222,22 +208,18 @@ function renumberItems() {
                     }
                 }
             }
-
             var itemIndex = items.findIndex(function(item) {
                 return item.id === parseInt(oldId);
             });
             if (itemIndex !== -1) {
-
                 var lengthValue = lengthInput ? parseFloat(lengthInput.value) || 0 : 0;
                 var widthValue = widthInput ? parseFloat(widthInput.value) || 0 : 0;
                 var heightValue = heightInput ? parseFloat(heightInput.value) || 0 : 0;
                 var quantityValue = quantityInput ? parseInt(quantityInput.value) || 1 : 1;
                 var weightValue = weightInput ? parseFloat(weightInput.value) || 0 : 0;
-
                 var singleVolume = (lengthValue * widthValue * heightValue) / 1000000;
                 var totalVolume = singleVolume * quantityValue;
                 var totalWeight = weightValue * quantityValue;
-
                 items[itemIndex] = {
                     id: newId,
                     quantity: quantityValue,
@@ -249,13 +231,11 @@ function renumberItems() {
                     volume: totalVolume,
                     singleVolume: singleVolume
                 };
-
                 if (volumeElement) {
                     volumeElement.textContent = totalVolume.toFixed(2);
                 }
             }
         } else {
-
             var removeButton = itemElement.querySelector('.metrekup-btn-remove');
             if (newId <= 3 && removeButton) {
                 removeButton.remove();
@@ -286,11 +266,9 @@ function calculateItem(itemId) {
     var width = parseFloat(widthInput.value) || 0;
     var height = parseFloat(heightInput.value) || 0;
     var weight = parseFloat(weightInput.value) || 0;
-
     var singleVolume = (length * width * height) / 1000000;
     var totalVolume = singleVolume * quantity;
     var totalWeight = weight * quantity;
-
     var itemIndex = items.findIndex(function(item) {
         return item.id === itemId;
     });
@@ -319,7 +297,6 @@ function calculateItem(itemId) {
             singleVolume: singleVolume
         });
     }
-
     updateItemVolume(itemId, totalVolume);
     
     updateTotals();
@@ -352,7 +329,6 @@ function updateTotals() {
 }
 
 function clearAll() {
-
     items.forEach(function(item) {
         var quantityInput = document.getElementById('quantity-' + item.id);
         var lengthInput = document.getElementById('length-' + item.id);
@@ -366,9 +342,7 @@ function clearAll() {
         if (heightInput) heightInput.value = '';
         if (weightInput) weightInput.value = '';
     });
-
     items = items.map(function(item) {
-
         updateItemVolume(item.id, 0);
         
         return {
@@ -386,7 +360,6 @@ function clearAll() {
     
     updateTotals();
 }
-
 console.log('Metreküp hesaplama modülü yüklendi');
 </script>
 
