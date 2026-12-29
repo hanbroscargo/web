@@ -57,7 +57,7 @@
       "@id": "https://hanbroscargo.com/#website",
       "url": "https://hanbroscargo.com/",
       "name": "Han Bros Cargo",
-      "description": "Han Bros Cargo, İngiltere, Almanya, Hollanda, Fransa, Belçika, Lüksemburg, Avusturya ve Londra evden eve taşımacılık, uluslararası kargo ve nakliyat hizmetleri sunan güvenilir bir nakliye firmasıdır.",
+      "description": "Han Bros Cargo, İngiltere, Almanya, Hollanda, Fransa, Belçika, Lüksemburg ve Londra evden eve taşımacılık, uluslararası kargo ve nakliyat hizmetleri sunan güvenilir bir nakliye firmasıdır.",
       "inLanguage": "tr",
       "publisher": {
         "@id": "https://hanbroscargo.com/#organization"
@@ -73,7 +73,7 @@
         "url": "https://hanbroscargo.com/img/logo.png"
       },
       "image": "https://hanbroscargo.com/img/logo.png",
-      "description": "Han Bros Cargo, İngiltere, Almanya, Hollanda, Fransa, Belçika, Lüksemburg, Avusturya ve Londra evden eve taşımacılık, uluslararası kargo ve nakliyat hizmetleri sunan güvenilir bir nakliye firmasıdır."
+      "description": "Han Bros Cargo, İngiltere, Almanya, Hollanda, Fransa, Belçika, Lüksemburg ve Londra evden eve taşımacılık, uluslararası kargo ve nakliyat hizmetleri sunan güvenilir bir nakliye firmasıdır."
     },
     {
       "@type": "WebPage",
@@ -120,7 +120,7 @@
 </script>
   <meta name="google-site-verification" content="YveTPh_U3Ynlpia668mmKC0La0YI8XHcUfE2x0jw5PE" />
   <meta name="mx-cerez-simge" content="gizle" />
-<link rel="stylesheet" href="style.css?v=41d48688">
+<link rel="stylesheet" href="style.css?v=6b83e376">
 </head>
 
 <body>
@@ -145,7 +145,7 @@
   <div id="header"><header class="h0000-knu h0000-knu--altbarli" role="banner" data-mx-noanim>
   <div class="h0000-knu-serit">
     <div class="h0000-knu-ic h0000-knu-serit-ic">
-      <p class="h0000-knu-rota"><span class="h0000-knu-etiket">Sefer hattı</span><bdi dir="ltr" class="h0000-knu-kodlar">TR<span class="h0000-knu-ok" aria-hidden="true">→</span>GB<span class="h0000-knu-nokta" aria-hidden="true">·</span>DE<span class="h0000-knu-nokta" aria-hidden="true">·</span>NL<span class="h0000-knu-nokta" aria-hidden="true">·</span>BE<span class="h0000-knu-nokta" aria-hidden="true">·</span>FR<span class="h0000-knu-nokta" aria-hidden="true">·</span>AT<span class="h0000-knu-nokta" aria-hidden="true">·</span>LU</bdi></p>
+      <p class="h0000-knu-rota"><span class="h0000-knu-etiket">Sefer hattı</span><bdi dir="ltr" class="h0000-knu-kodlar">TR<span class="h0000-knu-ok" aria-hidden="true">→</span>GB<span class="h0000-knu-nokta" aria-hidden="true">·</span>DE<span class="h0000-knu-nokta" aria-hidden="true">·</span>NL<span class="h0000-knu-nokta" aria-hidden="true">·</span>BE<span class="h0000-knu-nokta" aria-hidden="true">·</span>FR<span class="h0000-knu-nokta" aria-hidden="true">·</span>LU</bdi></p>
       <div class="h0000-knu-serit-sag"><a class="h0000-knu-sl" href="tel:+908508002727"><span class="material-symbols-outlined" aria-hidden="true">call</span><bdi dir="ltr">+90 850 800 2727</bdi></a><a class="h0000-knu-sl h0000-knu-sl--eposta" href="mailto:info@hanbroscargo.com"><span class="material-symbols-outlined" aria-hidden="true">mail</span><span>info@hanbroscargo.com</span></a><div class="h0000-knu-dil"><nav class="wm-langbar" aria-label="Dil Seçici"><ul><li class="wm-lang-item wm-lang-active"><a href="/tr/akilli-hesaplama/" hreflang="tr" lang="tr" aria-current="true">TR</a></li><li class="wm-lang-item"><a href="/en/akilli-hesaplama/" hreflang="en" lang="en">EN</a></li></ul></nav></div></div>
     </div>
   </div>
@@ -383,7 +383,6 @@
                             <option value="FR">Fransa</option>
                             <option value="BE">Belçika</option>
                             <option value="LU">Lüksemburg</option>
-                            <option value="AT">Avusturya</option>
                         </select>
                     </div>
                     <div class="quote-form-group">
@@ -408,7 +407,6 @@
                             <option value="FR">Fransa</option>
                             <option value="BE">Belçika</option>
                             <option value="LU">Lüksemburg</option>
-                            <option value="AT">Avusturya</option>
                         </select>
                     </div>
                     <div class="quote-form-group">
@@ -507,16 +505,25 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
 <script>
+
+
     var productCounters = {};
+
     var productData = {};
+
     var editedVolumes = {};
+
     var editedDimensions = {};
+
     var allProducts = [];
+
     var currentCategory = null;
+
     var editingProductId = null;
 
     var GO1ILZ_API_BASE = 'https://api.hanbroscargo.com';
     var STORAGE_KEY_GO1ILZ = 'hanbroscargo_go1ilz_akilli_hesaplama';
+
 
     function saveToLocalStorage() {
         try {
@@ -571,6 +578,7 @@
         }
     }
 
+
     function updateTotalCounter() {
         var totalAdet = 0;
         var totalHacim = 0;
@@ -603,6 +611,7 @@
         updateCategoryBadges();
         saveToLocalStorage();
     }
+
 
     function padZero(n) {
         return n < 10 ? '0' + n : '' + n;
@@ -769,6 +778,7 @@
         });
     }
 
+
     function getCurrentLang() {
         var path = window.location.pathname;
         if (path.indexOf('/tr/') !== -1) return 'tr';
@@ -782,6 +792,7 @@
         for (var i = 0; i < parts.length; i++) parts[i] = parts[i].trim();
         return getCurrentLang() === 'tr' ? parts[0] : (parts[1] || parts[0]);
     }
+
 
     var translationsCache = null;
 
@@ -863,6 +874,7 @@
         if (textEl) textEl.textContent = getTranslation('clear-cart');
     }
 
+
     function calculateVolume(width, depth, height) {
         if (!width || !depth || !height) return 0;
         return (parseFloat(width) * parseFloat(depth) * parseFloat(height)) / 1000000;
@@ -877,6 +889,7 @@
         var volume = calculateVolume(widthInput.value, depthInput.value, heightInput.value);
         calculatedVolume.textContent = volume > 0 ? volume.toFixed(2) + ' m³' : '0.00 m³';
     }
+
 
     function openVolumeEditPopup(productId) {
         var product = productData[productId];
@@ -1002,6 +1015,7 @@
         saveToLocalStorage();
     }
 
+
     function updateDecreaseButton(button, count) {
         if (!button) return;
         if (count === 1) {
@@ -1071,6 +1085,7 @@
         }
     }
 
+
     function clearCart() {
         var id;
         for (id in productCounters) { if (productCounters.hasOwnProperty(id)) delete productCounters[id]; }
@@ -1086,6 +1101,7 @@
         }
         updateCategoryBadges();
     }
+
 
     function clearSearch() {
         var searchInput = document.getElementById('search-input');
@@ -1108,6 +1124,7 @@
             }
         }
     }
+
 
     function updateCategoryBadges() {
         var categoryTabs = document.querySelectorAll('.category-tab');
@@ -1145,6 +1162,7 @@
             }
         }
     }
+
 
     function showSuggestions(searchTerm) {
         var suggestionsContainer = document.getElementById('search-suggestions');
@@ -1231,6 +1249,7 @@
         }
         renderSearchResults(filteredProducts);
     }
+
 
     function createProductCard(product) {
         var productId = product.ID;
@@ -1346,6 +1365,7 @@
         return card;
     }
 
+
     function renderProducts(category, searchTerm) {
         currentCategory = category;
         var categoriesContent = document.getElementById('categories-content');
@@ -1427,6 +1447,7 @@
         }
         return allCategories;
     }
+
 
     function loadProducts(retryCount) {
         retryCount = retryCount || 0;
@@ -1592,6 +1613,7 @@
         });
     }
 
+
     var quoteModalCloseTimer = null;
 
     function clearQuoteModalCloseTimer() {
@@ -1719,6 +1741,7 @@
         var hour = String(now.getHours()).padStart(2, '0');
         var minute = String(now.getMinutes()).padStart(2, '0');
         var second = String(now.getSeconds()).padStart(2, '0');
+
         return day + '.' + month + '.' + year + ' ' + hour + ':' + minute + ':' + second;
     }
 
@@ -1740,6 +1763,7 @@
     }
 
     function getRequestTypeFromHash() {
+
         var hash = (location.hash || '').replace(/^#/, '').toLowerCase().trim();
         if (hash === 'zati') return 'RE';
         if (hash === 'mobilya') return 'FU';
@@ -1956,9 +1980,11 @@
                     resultEl.textContent = getTranslation('quote-success') || 'Teklif talebiniz alındı.';
                 }
                 if (btn) {
+
                     btn.classList.add('sent');
                     btn.textContent = 'Talebiniz alindi';
                 }
+
                 quoteModalCloseTimer = setTimeout(function () {
                     closeQuoteModalAnimated();
                     resetQuoteSendButtonState();
@@ -2009,13 +2035,13 @@
         <div class="f0000-kna-manset">
           <a class="f0000-kna-logo" href="/tr/" aria-label="Han Bros Cargo"><img src="/img/logo2.png" alt="Han Bros Cargo" width="700" height="256" loading="lazy" decoding="async" /></a>
           <p class="f0000-kna-baslik">Türkiye'den İngiltere ve Avrupa'ya kapıdan kapıya.</p>
-          <p class="f0000-kna-metin">İngiltere, Almanya, Hollanda, Fransa, Belçika, Lüksemburg ve Avusturya'ya evden eve taşımacılık, uluslararası kargo ve nakliyat.</p>
+          <p class="f0000-kna-metin">İngiltere, Almanya, Hollanda, Fransa, Belçika ve Lüksemburg'a evden eve taşımacılık, uluslararası kargo ve nakliyat.</p>
           <a class="f0000-kna-cta" href="/tr/teklif-al/"><span>Ücretsiz teklif al</span><span class="material-symbols-outlined mx-flip" aria-hidden="true">arrow_forward</span></a>
         </div>
         <div class="f0000-kna-alanlar"><div class="f0000-kna-alan"><p class="f0000-kna-etiket">Telefon / WhatsApp</p><a href="tel:+908508002727"><bdi dir="ltr">+90 850 800 2727</bdi></a></div><div class="f0000-kna-alan"><p class="f0000-kna-etiket">E-posta</p><a href="mailto:info@hanbroscargo.com">info@hanbroscargo.com</a></div></div>
       </div>
-      <div class="f0000-kna-manifest"><p class="f0000-kna-etiket">Ofis manifestosu · 7 ofis</p><ol><li><span class="f0000-kna-ono" aria-hidden="true">01</span><span class="f0000-kna-osehir"><strong>Gaziantep</strong><small>Türkiye</small></span><span class="f0000-kna-oadres">Mücahitler Mah. 52008 Sk. No:15/A Şehitkamil</span></li><li><span class="f0000-kna-ono" aria-hidden="true">02</span><span class="f0000-kna-osehir"><strong>Pazarcık</strong><small>Türkiye</small></span><span class="f0000-kna-oadres">Şehit Nurettin Ademoğlu Mah. Cumhuriyet Sk. No:4/C, Kahramanmaraş</span></li><li><span class="f0000-kna-ono" aria-hidden="true">03</span><span class="f0000-kna-osehir"><strong>Aksaray</strong><small>Türkiye</small></span><span class="f0000-kna-oadres">Merkez Sanayi Mah. 2502 Sk. No:13/A</span></li><li><span class="f0000-kna-ono" aria-hidden="true">04</span><span class="f0000-kna-osehir"><strong>İstanbul</strong><small>Türkiye</small></span><span class="f0000-kna-oadres">Abdurrahman Mah. Hasanağa Cad. No:2 Kat:3 D:3, 34887 Sancaktepe</span></li><li><span class="f0000-kna-ono" aria-hidden="true">05</span><span class="f0000-kna-osehir"><strong>Hannover</strong><small>Almanya</small></span><span class="f0000-kna-oadres">Thielenweg, 29323 Wietze</span></li><li><span class="f0000-kna-ono" aria-hidden="true">06</span><span class="f0000-kna-osehir"><strong>Rottendorf</strong><small>Almanya</small></span><span class="f0000-kna-oadres">Edekastraße 9, 97228 Rottendorf</span></li><li><span class="f0000-kna-ono" aria-hidden="true">07</span><span class="f0000-kna-osehir"><strong>Londra</strong><small>İngiltere</small></span><span class="f0000-kna-oadres">Unit 7 Redburn Business Estate, Woodall Road, Enfield EN3 4LQ</span></li></ol></div>
-      <div class="f0000-kna-sutunlar"><div class="f0000-kna-sutun"><p class="f0000-kna-etiket">Kurumsal</p><ul><li><a href="/tr/hakkimizda/">Hakkımızda</a></li><li><a href="/tr/misyon/">Misyon</a></li><li><a href="/tr/vizyon/">Vizyon</a></li><li><a href="/tr/bilgi-bankasi/">Bilgi Bankası</a></li><li><a href="/tr/kalite-politikamiz/">Kalite Politikamız</a></li><li><a href="/tr/kisisel-veriler/">Kişisel Veriler</a></li><li><a href="/tr/kullanici-haklari/">Kullanıcı Hakları</a></li><li><a href="/tr/yasal-uyari/">Yasal Uyarı</a></li></ul></div><div class="f0000-kna-sutun"><p class="f0000-kna-etiket">Ülkeler</p><ul><li><a href="/tr/ingiltere/">İngiltere</a></li><li><a href="/tr/almanya/">Almanya</a></li><li><a href="/tr/hollanda/">Hollanda</a></li><li><a href="/tr/belcika/">Belçika</a></li><li><a href="/tr/fransa/">Fransa</a></li><li><a href="/tr/avusturya/">Avusturya</a></li><li><a href="/tr/luksemburg/">Lüksemburg</a></li></ul></div><div class="f0000-kna-sutun"><p class="f0000-kna-etiket">Hizmetler</p><ul><li><a href="/tr/evden-eve-tasimacilik/">Evden Eve Taşımacılık</a></li><li><a href="/tr/arac-tasimaciligi/">Araç Taşımacılığı</a></li><li><a href="/tr/yeni-mobilya-tasimaciligi/">Yeni Mobilya Taşımacılığı</a></li><li><a href="/tr/ticari-esya-tasimaciligi-8ak/">Ticari Eşya Taşımacılığı</a></li><li><a href="/tr/kargo-tasimaciligi/">Uluslararası Kargo</a></li></ul></div></div>
+      <div class="f0000-kna-manifest"><p class="f0000-kna-etiket">Ofis manifestosu · 6 ofis</p><ol><li><span class="f0000-kna-ono" aria-hidden="true">01</span><span class="f0000-kna-osehir"><strong>Gaziantep</strong><small>Türkiye</small></span><span class="f0000-kna-oadres">Mücahitler Mah. 52008 Sk. No:15/A Şehitkamil</span></li><li><span class="f0000-kna-ono" aria-hidden="true">02</span><span class="f0000-kna-osehir"><strong>Pazarcık</strong><small>Türkiye</small></span><span class="f0000-kna-oadres">Şehit Nurettin Ademoğlu Mah. Cumhuriyet Sk. No:4/C, Kahramanmaraş</span></li><li><span class="f0000-kna-ono" aria-hidden="true">03</span><span class="f0000-kna-osehir"><strong>İstanbul</strong><small>Türkiye</small></span><span class="f0000-kna-oadres">Abdurrahman Mah. Hasanağa Cad. No:2 Kat:3 D:3, 34887 Sancaktepe</span></li><li><span class="f0000-kna-ono" aria-hidden="true">04</span><span class="f0000-kna-osehir"><strong>Hannover</strong><small>Almanya</small></span><span class="f0000-kna-oadres">Thielenweg, 29323 Wietze</span></li><li><span class="f0000-kna-ono" aria-hidden="true">05</span><span class="f0000-kna-osehir"><strong>Rottendorf</strong><small>Almanya</small></span><span class="f0000-kna-oadres">Edekastraße 9, 97228 Rottendorf</span></li><li><span class="f0000-kna-ono" aria-hidden="true">06</span><span class="f0000-kna-osehir"><strong>Londra</strong><small>İngiltere</small></span><span class="f0000-kna-oadres">Unit 7 Redburn Business Estate, Woodall Road, Enfield EN3 4LQ</span></li></ol></div>
+      <div class="f0000-kna-sutunlar"><div class="f0000-kna-sutun"><p class="f0000-kna-etiket">Kurumsal</p><ul><li><a href="/tr/hakkimizda/">Hakkımızda</a></li><li><a href="/tr/misyon/">Misyon</a></li><li><a href="/tr/vizyon/">Vizyon</a></li><li><a href="/tr/bilgi-bankasi/">Bilgi Bankası</a></li><li><a href="/tr/kalite-politikamiz/">Kalite Politikamız</a></li><li><a href="/tr/kisisel-veriler/">Kişisel Veriler</a></li><li><a href="/tr/kullanici-haklari/">Kullanıcı Hakları</a></li><li><a href="/tr/yasal-uyari/">Yasal Uyarı</a></li></ul></div><div class="f0000-kna-sutun"><p class="f0000-kna-etiket">Ülkeler</p><ul><li><a href="/tr/ingiltere/">İngiltere</a></li><li><a href="/tr/almanya/">Almanya</a></li><li><a href="/tr/hollanda/">Hollanda</a></li><li><a href="/tr/belcika/">Belçika</a></li><li><a href="/tr/fransa/">Fransa</a></li><li><a href="/tr/luksemburg/">Lüksemburg</a></li></ul></div><div class="f0000-kna-sutun"><p class="f0000-kna-etiket">Hizmetler</p><ul><li><a href="/tr/evden-eve-tasimacilik/">Evden Eve Taşımacılık</a></li><li><a href="/tr/arac-tasimaciligi/">Araç Taşımacılığı</a></li><li><a href="/tr/yeni-mobilya-tasimaciligi/">Yeni Mobilya Taşımacılığı</a></li><li><a href="/tr/ticari-esya-tasimaciligi-8ak/">Ticari Eşya Taşımacılığı</a></li><li><a href="/tr/kargo-tasimaciligi/">Uluslararası Kargo</a></li></ul></div></div>
       <div class="f0000-kna-alt">
         <span class="f0000-kna-barkod" aria-hidden="true"></span>
         <span class="f0000-kna-belge">BELGE HB-CARGO · TR ⇄ UK · EU</span>

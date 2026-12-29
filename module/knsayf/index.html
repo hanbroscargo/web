@@ -1,0 +1,189 @@
+<article class="modulex-knp{{knp_sinif}}">
+  <header class="modulex-knp-bas">
+    <div class="modulex-knp-ic modulex-knp-bas-ic">
+      <div class="modulex-knp-bas-sol">
+        <nav class="modulex-knp-kirinti" aria-label="{{knp_kirintietiket}}"><ol>{{knp_kirinti}}</ol></nav>
+        {{knp_baslik}}
+        {{knp_ozet}}
+        <div class="modulex-knp-hucreler">{{knp_hucreler}}</div>
+      </div>
+      <div class="modulex-knp-bas-sag">{{knp_foto}}</div>
+    </div>
+    <div class="modulex-knp-delik" aria-hidden="true"></div>
+  </header>
+  <div class="modulex-knp-ic">{{knp_icerik}}</div>
+</article>
+
+<style>
+  
+  .modulex-knp { box-sizing: border-box; display: block; width: 100%; flex: 1 1 100%; background: --bg--; color: --yazi--; font-family: var(--mx-font-sans, inherit); }
+  .modulex-knp *, .modulex-knp *::before, .modulex-knp *::after { box-sizing: border-box; }
+  .modulex-knp :where(a):focus-visible, .modulex-knp :where(summary):focus-visible { outline: 3px solid --teal--; outline-offset: 2px; }
+  .modulex-knp-ic { max-width: --max--; margin-inline: auto; padding-inline: 20px; }
+
+  .modulex-knp-bas { position: relative; background-color: --kagit--;
+    background-image: linear-gradient(color-mix(in srgb, --cizgi-- 35%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, --cizgi-- 35%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px; border-block-end: 2px solid --yazi--; }
+  .modulex-knp-bas-ic { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(22px, 4vw, 56px); align-items: center; padding-block: clamp(26px, 4vw, 56px); }
+  .modulex-knp--kisa .modulex-knp-bas-ic { grid-template-columns: minmax(0, 1fr) 300px; padding-block: clamp(22px, 3vw, 44px); }
+  .modulex-knp-bas-sol { display: grid; gap: 14px; justify-items: start; animation: modulex-knp-gel 0.5s ease-out both; }
+  @keyframes modulex-knp-gel { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .modulex-knp-kirinti ol { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0; padding: 0; list-style: none; font-family: --mono--; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .modulex-knp-kirinti li { display: inline-flex; align-items: center; color: --soluk--; }
+  .modulex-knp-kirinti li + li::before { content: "/"; margin-inline: 10px; color: --soluk--; }
+  .modulex-knp-kirinti a { color: --teal--; text-decoration: none; font-weight: 700; min-height: 28px; display: inline-flex; align-items: center; }
+  .modulex-knp-kirinti a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .modulex-knp-kirinti [aria-current] span { color: --yazi--; max-width: 40ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .modulex-knp-baslik { margin: 0; font-family: var(--mx-font-heading, inherit); font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; }
+  .modulex-knp--kisa .modulex-knp-baslik { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+  .modulex-knp-ozet { margin: 0; font-size: 1.08rem; line-height: 1.6; color: --soluk--; max-width: 68ch; }
+  .modulex-knp-hucreler { display: flex; flex-wrap: wrap; border: 1.5px solid --yazi--; border-radius: 4px; background: --kart--; }
+  .modulex-knp-hucreler:empty { display: none; }
+  .modulex-knp-hucre { display: grid; gap: 2px; padding: 8px 16px; border-inline-end: 1px dashed --cizgi--; }
+  .modulex-knp-hucre:last-child { border-inline-end: 0; }
+  .modulex-knp-hucre strong { font-weight: 700; font-size: 0.95rem; }
+  .modulex-knp-mono { font-family: --mono--; letter-spacing: 0.04em; }
+  .modulex-knp-etiket { font-family: --mono--; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: --soluk--; }
+
+  .modulex-knp-bas-sag { justify-self: end; width: 100%; }
+  .modulex-knp-foto { margin: 0; background: --kart--; padding: 10px 10px 34px; border: 1px solid --cizgi--; box-shadow: 0 18px 34px rgba(28, 27, 23, 0.16); transform: rotate(1.6deg); position: relative; animation: modulex-knp-foto 0.6s ease-out 0.1s both; }
+  .modulex-knp-foto::before { content: ""; position: absolute; inset-block-start: -11px; inset-inline-start: 50%; width: 96px; height: 24px; margin-inline-start: -48px; background: color-mix(in srgb, --lime-- 70%, transparent); transform: rotate(-4deg); }
+  @keyframes modulex-knp-foto { from { opacity: 0; transform: rotate(5deg) translateY(16px); } to { opacity: 1; transform: rotate(1.6deg); } }
+  .modulex-knp-foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  
+  .modulex-knp-foto--seritli img { aspect-ratio: 12 / 5; object-position: 50% 0; }
+  .modulex-knp-foto figcaption { position: absolute; inset-inline: 10px; inset-block-end: 8px; font-family: --mono--; font-size: 0.72rem; letter-spacing: 0.1em; color: --soluk--; text-align: end; }
+  .modulex-knp-barkodkart { display: grid; gap: 10px; justify-items: center; padding: 22px 18px; background: --kart--; border: 1.5px solid --yazi--; border-radius: 6px; font-family: --mono--; font-size: 0.82rem; letter-spacing: 0.14em; color: --soluk--; transform: rotate(-1.2deg); animation: modulex-knp-foto 0.6s ease-out 0.1s both; }
+  .modulex-knp-cubuk { position: relative; width: 100%; height: 64px; overflow: hidden;
+    background: repeating-linear-gradient(90deg, --yazi-- 0 3px, transparent 3px 5px, --yazi-- 5px 6px, transparent 6px 9px, --yazi-- 9px 13px, transparent 13px 14px, --yazi-- 14px 15px, transparent 15px 19px); }
+  .modulex-knp-cubuk::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: -30%; width: 30%; background: linear-gradient(90deg, transparent, color-mix(in srgb, --lime-- 80%, transparent), transparent); animation: modulex-knp-tara 3.4s ease-in-out 0.6s infinite; }
+  @keyframes modulex-knp-tara { 0% { transform: translateX(0); } 60%, 100% { transform: translateX(460%); } }
+  .modulex-knp-delik { position: absolute; inset-inline: 0; inset-block-end: -9px; height: 16px; background: radial-gradient(circle at 8px 8px, --bg-- 5px, transparent 5.5px) 0 0 / 22px 16px repeat-x; pointer-events: none; }
+
+  
+  .modulex-knp-govde { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(24px, 4vw, 56px); padding-block: clamp(30px, 4vw, 56px); align-items: start; }
+  .modulex-knp-govde--tek { grid-template-columns: minmax(0, 820px); justify-content: center; }
+  .modulex-knp-metin { font-size: 1.04rem; line-height: 1.75; min-width: 0; }
+  .modulex-knp-metin > :first-child { margin-block-start: 0; }
+  .modulex-knp-metin :where(h2) { margin: 2em 0 0.6em; font-family: var(--mx-font-heading, inherit); font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; padding-block-start: 14px; border-block-start: 2px solid --yazi--; }
+  .modulex-knp-metin .modulex-pd5-article > h2:first-child { margin-block-start: 0; padding-block-start: 0; border: 0; }
+  .modulex-knp-metin :where(h3) { margin: 1.6em 0 0.5em; font-family: var(--mx-font-heading, inherit); font-size: 1.18rem; font-weight: 800; line-height: 1.3; }
+  .modulex-knp-metin :where(p) { margin: 0 0 1em; }
+  .modulex-knp-metin :where(a) { color: --teal--; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .modulex-knp-metin :where(a):hover { background: --lime--; color: --limeYazi--; text-decoration: none; }
+  .modulex-knp-metin :where(strong) { font-weight: 800; }
+  .modulex-knp-metin :where(ul, ol) { margin: 0 0 1.2em; padding-inline-start: 1.3em; }
+  .modulex-knp-metin :where(li) { margin-block: 0.35em; }
+  .modulex-knp-metin :where(table) { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 0.95rem; }
+  .modulex-knp-metin :where(th, td) { padding: 10px 14px; border: 1px solid --cizgi--; text-align: start; vertical-align: top; }
+  .modulex-knp-metin :where(th) { background: --kagit--; font-family: --mono--; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .modulex-knp-metin :where(img) { max-width: 100%; height: auto; }
+  .modulex-knp-metin .modulex-pd5-lead { font-size: 1.16rem; line-height: 1.7; padding: 16px 20px; border-inline-start: 6px solid --lime--; background: --kagit--; }
+  .modulex-knp-metin .modulex-pd5-features { list-style: none; padding: 0; display: grid; gap: 0; border: 1.5px solid --yazi--; border-radius: 6px; background: --kart--; counter-reset: madde; }
+  .modulex-knp-metin .modulex-pd5-features li { counter-increment: madde; position: relative; margin: 0; padding: 14px 18px 14px 64px; border-block-end: 1px dashed --cizgi--; }
+  [dir="rtl"] .modulex-knp-metin .modulex-pd5-features li { padding: 14px 64px 14px 18px; }
+  .modulex-knp-metin .modulex-pd5-features li:last-child { border-block-end: 0; }
+  .modulex-knp-metin .modulex-pd5-features li::before { content: counter(madde, decimal-leading-zero); position: absolute; inset-inline-start: 16px; inset-block-start: 14px; font-family: --mono--; font-weight: 700; color: --teal--; }
+  .modulex-knp-metin .modulex-pd5-faq { margin-block-start: 2em; }
+  .modulex-knp-metin .modulex-pd5-faq-item { border: 1.5px solid --yazi--; border-radius: 6px; background: --kart--; margin-block-end: 10px; overflow: hidden; }
+  .modulex-knp-metin .modulex-pd5-faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 14px; align-items: center; min-height: 52px; padding: 12px 18px; font-weight: 800; transition: background 0.2s ease-out; }
+  .modulex-knp-metin .modulex-pd5-faq-item summary::-webkit-details-marker { display: none; }
+  .modulex-knp-metin .modulex-pd5-faq-item summary::after { content: "+"; flex: none; width: 28px; height: 28px; display: grid; place-items: center; border: 1.5px solid --yazi--; border-radius: 4px; font-family: --mono--; transition: transform 0.25s ease-out, background 0.2s ease-out; }
+  .modulex-knp-metin .modulex-pd5-faq-item[open] summary { background: --kagit--; }
+  .modulex-knp-metin .modulex-pd5-faq-item[open] summary::after { transform: rotate(45deg); background: --lime--; color: --limeYazi--; }
+  .modulex-knp-metin .modulex-pd5-faq-item > :not(summary) { margin: 0; padding: 4px 18px 16px; color: --soluk--; }
+
+  .modulex-knp-fis { position: sticky; inset-block-start: 96px; display: grid; gap: 14px; padding: 0 0 18px; background: --kart--; border: 2px solid --yazi--; border-radius: 6px; box-shadow: 8px 8px 0 color-mix(in srgb, --teal-- 20%, transparent); }
+  .modulex-knp-fisbas { margin: 0; display: flex; justify-content: space-between; gap: 10px; padding: 12px 16px; background: --yazi--; color: --kart--; font-family: --mono--; font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; border-start-start-radius: 3px; border-start-end-radius: 3px; }
+  .modulex-knp-eylem { display: grid; gap: 8px; margin: 0; padding: 0 16px; list-style: none; }
+  .modulex-knp-eylem a { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 12px; border: 1.5px solid --yazi--; border-radius: 4px; color: --yazi--; text-decoration: none; font-weight: 700; transition: background 0.2s ease-out, transform 0.15s ease-out; }
+  .modulex-knp-eylem li:first-child a { background: --teal--; color: --tealYazi--; border-color: --teal--; }
+  .modulex-knp-eylem a:hover { background: --lime--; color: --limeYazi--; border-color: --yazi--; transform: translateX(3px); }
+  .modulex-knp-eylem .material-symbols-outlined { font-size: 20px; }
+  .modulex-knp-komsubas { margin: 6px 16px 0; padding-block-start: 12px; border-block-start: 1px dashed --cizgi--; }
+  .modulex-knp-komsu { margin: 0; padding: 0 16px; list-style: none; display: grid; counter-reset: k; }
+  .modulex-knp-komsu li { counter-increment: k; }
+  .modulex-knp-komsu a { display: grid; grid-template-columns: 28px 1fr; gap: 6px; padding: 7px 0; color: --yazi--; text-decoration: none; font-size: 0.92rem; line-height: 1.4; border-block-end: 1px solid color-mix(in srgb, --yazi-- 8%, transparent); }
+  .modulex-knp-komsu a::before { content: counter(k, decimal-leading-zero); font-family: --mono--; font-size: 0.74rem; color: --soluk--; padding-block-start: 2px; }
+  .modulex-knp-komsu a:hover { color: --teal--; text-decoration: underline; text-underline-offset: 3px; }
+
+  
+  .modulex-knp-not { margin-block: 26px 4px; border: 1.5px dashed --soluk--; border-radius: 6px; background: --kagit--; }
+  .modulex-knp-not summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 16px; font-weight: 800; }
+  .modulex-knp-not summary::-webkit-details-marker { display: none; }
+  .modulex-knp-not summary > span:nth-child(2) { flex: 1; }
+  .modulex-knp-not summary small { font-family: --mono--; font-weight: 600; font-size: 0.74rem; color: --soluk--; }
+  .modulex-knp-not summary::after { content: "+"; width: 26px; height: 26px; display: grid; place-items: center; border: 1.5px solid --yazi--; border-radius: 4px; font-family: --mono--; transition: transform 0.25s ease-out; }
+  .modulex-knp-not[open] summary::after { transform: rotate(45deg); }
+  .modulex-knp-not .modulex-knp-metin { padding: 4px 18px 18px; }
+
+  
+  
+  #content .eberbu-hero { display: none; }
+  #content .eberbu-container { max-width: 880px; margin: 34px auto 10px; background: --kart--; border: 2px solid --yazi--; border-radius: 6px; box-shadow: 10px 10px 0 color-mix(in srgb, --teal-- 22%, transparent); }
+  #content .eberbu-search-section { background: --kart--; }
+  #content .eberbu-search-icon { background: --teal--; border-radius: 4px; box-shadow: 4px 4px 0 --yazi--; }
+  #content .eberbu-search-title { color: --yazi--; font-family: var(--mx-font-heading, inherit); font-weight: 800; letter-spacing: -0.01em; }
+  #content .eberbu-search-subtitle { color: --soluk--; }
+  #content .eberbu-input-group { border: 1.5px solid --yazi--; border-radius: 4px; background: --kart--; box-shadow: none; }
+  #content .eberbu-search-input { font-family: --mono--; letter-spacing: 0.04em; color: --yazi--; }
+  #content .eberbu-search-btn { background: --teal--; color: --tealYazi--; border-radius: 4px; box-shadow: 4px 4px 0 --yazi--; }
+  #content .eberbu-search-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 --yazi--; }
+  
+  #content .tkl-menu [class$="-item"] { background: --kart--; border: 1.5px solid --yazi--; border-radius: 6px; box-shadow: 5px 5px 0 color-mix(in srgb, --teal-- 20%, transparent); backdrop-filter: none; -webkit-backdrop-filter: none; transition: transform 0.2s ease-out, box-shadow 0.2s ease-out; }
+  #content .tkl-menu [class$="-item"]:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 --lime--; }
+  #content .tkl-menu [class$="-item-icon"] { border-radius: 4px; background: --teal--; color: --tealYazi--; }
+  #content .tkl-menu [class$="-item-badge"] { border-radius: 3px; background: --yazi--; color: --kart--; font-family: --mono--; }
+  #content .tkl-quote-content { border: 2px solid --yazi--; border-radius: 6px; }
+  #content .tkl-quote-send-btn { background: --teal--; color: --tealYazi--; border-radius: 4px; box-shadow: 4px 4px 0 --yazi--; }
+  
+  #content .search-icon { color: --tealYazi--; }
+  
+  #content a[class$="bodyitem"] { min-width: 0; border: 1.5px solid --yazi--; border-radius: 6px; }
+  #content a[class$="bodyitem"] [class$="bodyitemtitle"] { overflow-wrap: anywhere; }
+  
+  #content [class$="-pageh1"] { display: none; }
+  #content #categories-list > * { border: 1.5px solid --yazi--; border-radius: 4px; background: --kart--; color: --yazi--; font-family: --mono--; letter-spacing: 0.06em; box-shadow: none; }
+  #content #categories-list > .active { background: --yazi--; color: --kart--; border-color: --yazi--; }
+  #content #search-container { border: 1.5px solid --yazi--; border-radius: 4px; box-shadow: none; }
+  #content #categories-content .product-card { border: 1px solid --cizgi--; border-radius: 4px; box-shadow: none; }
+  #content #categories-content .product-card.active { border: 1.5px solid --teal--; box-shadow: 4px 4px 0 color-mix(in srgb, --lime-- 70%, transparent); }
+  #content #total-counter { border: 2px solid --yazi--; border-radius: 6px; box-shadow: 8px 8px 0 color-mix(in srgb, --teal-- 22%, transparent); overflow: hidden; }
+  #content #total-counter .total-value { font-family: --mono--; color: --yazi--; }
+  #content #total-counter .total-label { font-family: --mono--; text-transform: uppercase; letter-spacing: 0.1em; color: --soluk--; }
+
+  @media (max-width: 1024px) {
+    .modulex-knp-bas-ic, .modulex-knp--kisa .modulex-knp-bas-ic { grid-template-columns: 1fr; }
+    .modulex-knp-bas-sag { justify-self: start; max-width: 420px; }
+    .modulex-knp--kisa .modulex-knp-bas-sag { display: none; }
+    .modulex-knp-govde { grid-template-columns: 1fr; }
+    .modulex-knp-fis { position: static; }
+  }
+  @media (max-width: 768px) {
+    .modulex-knp-ic { padding-inline: 14px; }
+    .modulex-knp-hucre { flex: 1 1 50%; border-block-end: 1px dashed --cizgi--; }
+    .modulex-knp-kirinti [aria-current] span { max-width: 22ch; }
+    .modulex-knp-bas-sag { max-width: 100%; }
+    .modulex-knp-foto { transform: none; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .modulex-knp *, .modulex-knp *::before, .modulex-knp *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<script>
+  
+  (function () {
+    var no = "";
+    try { no = (new URLSearchParams(location.search).get("no") || "").trim(); } catch (e) { return; }
+    if (!/^[A-Za-z0-9-]{3,40}$/.test(no)) { return; }
+    
+    window.addEventListener("load", function () {
+      var girdi = document.getElementById("trackingInput");
+      var form = document.getElementById("searchForm");
+      if (!girdi || !form) { return; }
+      
+      setTimeout(function () { girdi.value = no; if (form.requestSubmit) { form.requestSubmit(); } }, 250);
+    });
+  })();
+</script>

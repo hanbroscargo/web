@@ -1,22 +1,18 @@
-<section class="modulex-knh" aria-labelledby="knh-{{id}}-h">
+<section class="modulex-knh{{knh_sinif}}" aria-labelledby="knh-{{id}}-h">
   <div class="modulex-knh-ic">
     <div class="modulex-knh-etiketkart">
       <div class="modulex-knh-kartust">
-        <p class="modulex-knh-ust">Gönderi etiketi · Han Bros Cargo</p>
+        <p class="modulex-knh-ust">{{knh_ust}}</p>
         <span class="modulex-knh-delik" aria-hidden="true"></span>
       </div>
-      <div class="modulex-knh-hucreler"><div class="modulex-knh-hucre"><span class="modulex-knh-etiket">Gönderen</span><strong>Türkiye — kapınızdan</strong></div><div class="modulex-knh-hucre"><span class="modulex-knh-etiket">Alıcı</span><strong>İngiltere ve Avrupa <bdi dir="ltr" class="modulex-knh-kod">GB DE NL BE FR AT LU</bdi></strong></div><div class="modulex-knh-hucre"><span class="modulex-knh-etiket">Servis</span><strong>Evden eve · Kargo · Araç</strong></div></div>
-      <h1 class="modulex-knh-baslik" id="knh-{{id}}-h">Türkiye – İngiltere ve Avrupa arası evden eve taşımacılık ve kargo</h1>
-      <p class="modulex-knh-metin">İngiltere, Almanya, Hollanda, Fransa, Belçika, Lüksemburg ve Avusturya'ya evden eve taşımacılık, uluslararası kargo ve nakliyat.</p>
-      <div class="modulex-knh-butonlar"><a class="modulex-knh-btn modulex-knh-btn--dolu" href="/tr/teklif-al/"><span>Ücretsiz teklif al</span><span class="material-symbols-outlined mx-flip" aria-hidden="true">arrow_forward</span></a><a class="modulex-knh-btn modulex-knh-btn--cizgi" href="/tr/akilli-hesaplama/"><span class="material-symbols-outlined" aria-hidden="true">calculate</span><span>Hacmini hesapla</span></a></div>
-      <form class="modulex-knh-takip" action="/tr/gonderi-takip/" method="get" role="search">
-      <label class="modulex-knh-etiket" for="knh-{{id}}-no">Gönderi takip numarası</label>
-      <div class="modulex-knh-takip-satir"><input id="knh-{{id}}-no" name="no" type="text" inputmode="text" autocomplete="off" maxlength="40" placeholder="Örn. HB123456" required />
-      <button type="submit"><span class="material-symbols-outlined" aria-hidden="true">package_2</span><span>Sorgula</span></button></div>
-    </form>
-      <div class="modulex-knh-barkod"><span class="modulex-knh-cubuk" aria-hidden="true"></span><span class="modulex-knh-barkodyazi">7 ofis · 7 ülke</span></div>
+      <div class="modulex-knh-hucreler">{{knh_hucreler}}</div>
+      <h1 class="modulex-knh-baslik" id="knh-{{id}}-h">{{knh_baslik}}</h1>
+      <p class="modulex-knh-metin">{{knh_metin}}</p>
+      {{knh_butonlar}}
+      {{knh_takip}}
+      <div class="modulex-knh-barkod"><span class="modulex-knh-cubuk" aria-hidden="true"></span><span class="modulex-knh-barkodyazi">{{knh_barkod}}</span></div>
     </div>
-    <div class="modulex-knh-sag"><figure class="modulex-knh-foto"><img src="/img/tema-hero.webp" alt="Eşyalarla yüklü, kapısı açık Han Bros Cargo kamyonu" width="640" height="901" fetchpriority="high" decoding="async" /><span class="modulex-knh-bant modulex-knh-bant--1" aria-hidden="true"></span><span class="modulex-knh-bant modulex-knh-bant--2" aria-hidden="true"></span></figure></div>
+    <div class="modulex-knh-sag">{{knh_foto}}</div>
   </div>
 </section>
 
