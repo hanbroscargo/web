@@ -26,6 +26,7 @@ const yazilar = (W[kat] && Array.isArray(W[kat].data) ? W[kat].data : [])
   .slice(0, adet)
   .map(({ r }) => ({
     ad: pick(r.name).trim(),
+    alt: pick(des.imgAlt && des.imgAlt[r.path]).trim() || pick(r.name).trim(),
     url: wxLangInternalHref(r.pathnext || r.path || ""),
     img: r.img ? `/page/${encodeURIComponent(r.id)}/${encodeURIComponent(r.img)}` : "",
     aciklama: kisalt(pick(r.description).trim(), 130),
@@ -35,7 +36,7 @@ const dosya = pick(des.dosyaEtiket).trim();
 const kartlar = yazilar.map((y, i) => `<li><a class="modulex-knr-kart" href="${esc(y.url)}">
   <span class="modulex-knr-sekme"><span>${esc(dosya)} ${String(i + 1).padStart(2, "0")}</span>${y.tarih ? `<time>${esc(y.tarih)}</time>` : ""}</span>
   <span class="modulex-knr-ic2">
-    ${y.img ? `<span class="modulex-knr-gorsel"><img src="${esc(y.img)}" alt="" width="480" height="270" loading="lazy" decoding="async" /></span>` : ""}
+    ${y.img ? `<span class="modulex-knr-gorsel"><img src="${esc(y.img)}" alt="${esc(y.alt)}" width="480" height="270" loading="lazy" decoding="async" /></span>` : ""}
     <strong>${esc(y.ad)}</strong>${y.aciklama ? `<small>${esc(y.aciklama)}</small>` : ""}
     ${pick(des.oku).trim() ? `<span class="modulex-knr-oku">${esc(pick(des.oku))}<span class="material-symbols-outlined mx-flip" aria-hidden="true">arrow_forward</span></span>` : ""}
   </span></a></li>`).join("");

@@ -20,6 +20,7 @@ const ulkeler = (W[kat] && Array.isArray(W[kat].data) ? W[kat].data : [])
   .map((r) => ({
     path: String(r.path || "").trim(),
     ad: pick(kisa[r.path]).trim() || pick(r.name).trim(),
+    alt: pick(r.imgAlt).trim() || pick(kisa[r.path]).trim() || pick(r.name).trim(),
     kod: String(kodHarita[r.path] || "").replace(/[^A-Z]/g, "").slice(0, 3),
     url: wxLangInternalHref(r.pathnext || r.path || ""),
     img: r.img ? `/page/${encodeURIComponent(r.id)}/${encodeURIComponent(r.img)}` : "",
@@ -37,7 +38,7 @@ const kart = (u, i, buyuk) => `<li${buyuk ? ' class="modulex-knl-ornek-o"' : ""}
   <span class="modulex-knl-kocan"><span class="modulex-knl-etiket">${esc(pick(des.seferEtiket))} ${no(i)}</span>
     <bdi dir="ltr" class="modulex-knl-kodlar"><span>${esc(cikis)}</span><span class="material-symbols-outlined modulex-knl-ucak" aria-hidden="true">local_shipping</span><span>${esc(u.kod || "··")}</span></bdi></span>
   <span class="modulex-knl-govde">
-    ${u.img ? `<span class="modulex-knl-gorsel"><img src="${esc(u.img)}" alt="" width="160" height="160" loading="lazy" decoding="async" /></span>` : ""}
+    ${u.img ? `<span class="modulex-knl-gorsel"><img src="${esc(u.img)}" alt="${esc(u.alt)}" width="160" height="160" loading="lazy" decoding="async" /></span>` : ""}
     <span class="modulex-knl-yazi"><strong>${esc(u.ad)}</strong>${u.aciklama ? `<small>${esc(u.aciklama)}</small>` : ""}${etiket ? `<span class="modulex-knl-tag">${esc(etiket)}</span>` : ""}</span>
     ${incele ? `<span class="modulex-knl-git">${esc(incele)}<span class="material-symbols-outlined mx-flip" aria-hidden="true">arrow_forward</span></span>` : ""}
   </span></a></li>`;

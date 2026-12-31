@@ -21,6 +21,7 @@ const yazilar = (W[kat] && Array.isArray(W[kat].data) ? W[kat].data : [])
     ad: pick(r.name).trim(),
     url: wxLangInternalHref(r.pathnext || r.path || ""),
     img: r.img ? `/page/${encodeURIComponent(r.id)}/${encodeURIComponent(r.img)}` : "",
+    alt: pick(r.alt).trim() || pick(r.name).trim(),
     aciklama: pick(r.description).trim(),
     tarih: tarihYaz(r.date || r.update),
   }));
@@ -32,13 +33,13 @@ let govde = "";
 if (yazilar.length) {
   const [k, ...kalan] = yazilar;
   const kapak = `<a class="modulex-knb-kapak" href="${esc(k.url)}">
-    ${k.img ? `<span class="modulex-knb-kgorsel"><img src="${esc(k.img)}" alt="" width="720" height="405" decoding="async" /></span>` : ""}
+    ${k.img ? `<span class="modulex-knb-kgorsel"><img src="${esc(k.img)}" alt="${esc(k.alt)}" width="720" height="405" decoding="async" /></span>` : ""}
     <span class="modulex-knb-kyazi"><span class="modulex-knb-damga">${esc(pick(des.kapakEtiket))}</span>
       <span class="modulex-knb-meta">${esc(dosya)} ${no(0)}${k.tarih ? ` · <time>${esc(k.tarih)}</time>` : ""}</span>
       <strong>${esc(k.ad)}</strong>${k.aciklama ? `<small>${esc(kisalt(k.aciklama, 220))}</small>` : ""}${okuH}</span></a>`;
   const kartlar = kalan.map((y, i) => `<li><a class="modulex-knb-kart" href="${esc(y.url)}">
     <span class="modulex-knb-sekme"><span>${esc(dosya)} ${no(i + 1)}</span>${y.tarih ? `<time>${esc(y.tarih)}</time>` : ""}</span>
-    <span class="modulex-knb-kic">${y.img ? `<span class="modulex-knb-gorsel"><img src="${esc(y.img)}" alt="" width="480" height="270" loading="lazy" decoding="async" /></span>` : ""}
+    <span class="modulex-knb-kic">${y.img ? `<span class="modulex-knb-gorsel"><img src="${esc(y.img)}" alt="${esc(y.alt)}" width="480" height="270" loading="lazy" decoding="async" /></span>` : ""}
     <strong>${esc(y.ad)}</strong>${y.aciklama ? `<small>${esc(kisalt(y.aciklama, 130))}</small>` : ""}${okuH}</span></a></li>`).join("");
   const sayac = pick(des.sayacYazi).trim() ? `<p class="modulex-knb-sayac"><span>${esc(pick(des.sayacYazi))}</span><strong>${String(yazilar.length).padStart(2, "0")}</strong></p>` : "";
   const bas = pick(des.baslik).trim() ? `<header class="modulex-knb-bas"><h2 class="modulex-knb-baslik">${esc(pick(des.baslik))}</h2>${sayac}</header>` : "";

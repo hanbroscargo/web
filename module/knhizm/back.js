@@ -15,6 +15,7 @@ const ogeler = (W[kat] && Array.isArray(W[kat].data) ? W[kat].data : [])
   .filter((r) => r && r.status === "play")
   .map((r) => ({
     ad: pick(kisa[r.path]).trim() || pick(r.name).trim(),
+    alt: pick(r.alt).trim() || pick(des.imgAlt && des.imgAlt[r.path]).trim() || pick(kisa[r.path]).trim() || pick(r.name).trim(),
     url: wxLangInternalHref(r.pathnext || r.path || ""),
     img: r.img ? `/page/${encodeURIComponent(r.id)}/${encodeURIComponent(r.img)}` : "",
     aciklama: kisalt(pick(r.description).trim(), 170),
@@ -24,7 +25,7 @@ const incele = pick(des.incele).trim();
 const no = (i) => String(i + 1).padStart(2, "0");
 const satirlar = ogeler.map((o, i) => `<li><a class="modulex-knz-satir" href="${esc(o.url)}">
   <span class="modulex-knz-no" aria-hidden="true">${no(i)}</span>
-  ${o.img ? `<span class="modulex-knz-gorsel"><img src="${esc(o.img)}" alt="" width="240" height="160" loading="lazy" decoding="async" /></span>` : `<span class="modulex-knz-gorsel modulex-knz-gorsel--bos" aria-hidden="true"></span>`}
+  ${o.img ? `<span class="modulex-knz-gorsel"><img src="${esc(o.img)}" alt="${esc(o.alt)}" width="240" height="160" loading="lazy" decoding="async" /></span>` : `<span class="modulex-knz-gorsel modulex-knz-gorsel--bos" aria-hidden="true"></span>`}
   <span class="modulex-knz-yazi"><strong>${esc(o.ad)}</strong>${o.aciklama ? `<small>${esc(o.aciklama)}</small>` : ""}</span>
   <span class="modulex-knz-git">${incele ? `<span class="modulex-knz-gityazi">${esc(incele)}</span>` : ""}<span class="material-symbols-outlined mx-flip" aria-hidden="true">arrow_forward</span></span>
 </a></li>`).join("");
